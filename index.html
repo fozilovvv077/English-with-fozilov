@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Fozilov — Zamonaviy Ingliz Tili Platformasi</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Orqa fon animatsiyali sharlari -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- KIRISH (LOGIN) OYNASI -->
+    <div id="login-screen" class="screen active">
+        <div class="glass-card login-box animate-pop">
+            <div class="logo-trigger" id="login-logo" title="Admin kirish uchun 2 marta bosing">
+                <span class="logo-badge">EF</span>
+                <h1>English with Fozilov</h1>
+            </div>
+            <p class="subtitle">O‘quvchi sifatida tizimga kiring</p>
+            
+            <form id="student-login-form">
+                <div class="input-group">
+                    <label>Login</label>
+                    <input type="text" id="login-username" placeholder="Loginingizni kiriting" required>
+                </div>
+                <div class="input-group">
+                    <label>Parol</label>
+                    <input type="password" id="login-password" placeholder="Parolingizni kiriting" required>
+                </div>
+                <p id="login-error" class="error-msg"></p>
+                <button type="submit" class="btn btn-primary w-100">Kirish</button>
+            </form>
+            <div class="demo-hint">
+                <small>Sinov uchun login: <b>ali</b> | parol: <b>123</b> (Yoki logotipga 2 marta bosib Admin paneldan yangi o‘quvchi qo‘shing)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASOSIY PLATFORMA -->
+    <div id="main-app" class="screen">
+        <!-- Navbar -->
+        <nav class="navbar glass-card">
+            <div class="nav-brand logo-trigger" id="main-logo" title="Admin panel uchun 2 marta bosing">
+                <span class="logo-badge">EF</span>
+                <span class="brand-text">English with Fozilov</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-tab="levels-tab">Darajalar & Testlar</button>
+                <button class="nav-btn" data-tab="leaderboard-tab">🏆 O‘rinlar</button>
+            </div>
+            <div class="user-info">
+                <span id="current-user-name">O‘quvchi</span>
+                <span class="score-pill" id="current-user-score">0 ball</span>
+                <button id="logout-btn" class="btn btn-outline btn-sm">Chiqish</button>
+            </div>
+        </nav>
+
+        <!-- Hero va Xarita qismi -->
+        <header class="hero-section animate-fade-up">
+            <h1 class="hero-title">English with Fozilov</h1>
+            <p class="hero-subtitle">Zamonaviy metodika asosida ingliz tilini o‘rganing va bilimingizni sinang</p>
+            
+            <div class="map-container glass-card">
+                <div class="map-header">
+                    <span>📍 Bizning manzil: Toshkent shahri, Amir Temur shoh ko‘chasi (O‘quv markazi)</span>
+                </div>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.254325060646!2d69.27722031542384!3d41.32508297926992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b2931f41f23%3A0x81095e06b654b845!2sAmir%20Temur%20Square!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s" 
+                    width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </header>
+
+        <!-- TAB 1: DARAJALAR VA TESTLAR -->
+        <main id="levels-tab" class="tab-content active container">
+            <!-- Darajalar ro'yxati -->
+            <div id="levels-view">
+                <h2 class="section-title">Ingliz tili darajasini tanlang</h2>
+                <div class="levels-grid" id="levels-grid"></div>
+            </div>
+
+            <!-- Tanlangan darajadagi 10 ta imtihon ro'yxati -->
+            <div id="tests-list-view" class="hidden">
+                <div class="view-header">
+                    <button id="back-to-levels" class="btn btn-outline">← Darajalarga qaytish</button>
+                    <h2 id="selected-level-title">A1 Daraja Imtihonlari</h2>
+                </div>
+                <div class="tests-grid" id="tests-grid"></div>
+            </div>
+
+            <!-- Imtihon ishlash oynasi -->
+            <div id="exam-view" class="hidden">
+                <div class="exam-container glass-card animate-pop">
+                    <div class="exam-top">
+                        <button id="quit-exam-btn" class="btn btn-outline btn-sm">✕ Chiqish</button>
+                        <h3 id="exam-title">A1 — Imtihon #1</h3>
+                        <span class="badge-info">10 ta savol | 100 ball</span>
+                    </div>
+                    <div id="questions-container"></div>
+                    <button id="submit-exam-btn" class="btn btn-primary w-100 mt-20">Imtihonni yakunlash va tekshirish</button>
+                </div>
+            </div>
+
+            <!-- Imtihon natijasi oynasi -->
+            <div id="result-view" class="hidden">
+                <div class="result-card glass-card animate-pop">
+                    <div id="result-icon" class="result-icon">🎉</div>
+                    <h2 id="result-status">Tabriklaymiz! O‘tdingiz</h2>
+                    <div class="score-circle">
+                        <span id="result-score">80</span>
+                        <small>/ 100 ball</small>
+                    </div>
+                    <p id="result-message">Siz imtihondan muvaffaqiyatli o‘tdingiz va ballaringiz reytingga qo‘shildi.</p>
+                    <div id="result-details" class="result-details"></div>
+                    <button id="finish-result-btn" class="btn btn-primary mt-20">Testlar ro‘yxatiga qaytish</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB 2: O'RINLAR (LEADERBOARD) -->
+        <section id="leaderboard-tab" class="tab-content container">
+            <div class="glass-card animate-fade-up">
+                <h2 class="section-title">🏆 O‘quvchilar Reytingi (O‘rinlar)</h2>
+                <p class="text-center subtitle">Eng ko‘p ball to‘plagan o‘quvchilar jadvali</p>
+                <div class="table-responsive">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>O‘rin</th>
+                                <th>O‘quvchi ismi</th>
+                                <th>Login</th>
+                                <th>Topshirilgan testlar</th>
+                                <th>Umumiy ball</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ADMIN LOGIN MODALI -->
+    <div id="admin-login-modal" class="modal">
+        <div class="glass-card modal-content animate-pop">
+            <span class="close-modal" id="close-admin-login">&times;</span>
+            <h2>🔐 Admin Panelga Kirish</h2>
+            <form id="admin-login-form">
+                <div class="input-group">
+                    <label>Admin Login</label>
+                    <input type="text" id="admin-user" placeholder="Login" required>
+                </div>
+                <div class="input-group">
+                    <label>Admin Parol</label>
+                    <input type="password" id="admin-pass" placeholder="Parol" required>
+                </div>
+                <p id="admin-login-error" class="error-msg"></p>
+                <button type="submit" class="btn btn-primary w-100">Kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL MODALI -->
+    <div id="admin-panel-modal" class="modal">
+        <div class="glass-card modal-content modal-lg animate-pop">
+            <div class="modal-header">
+                <h2>⚙️ English with Fozilov — Admin Panel</h2>
+                <span class="close-modal" id="close-admin-panel">&times;</span>
+            </div>
+            
+            <div class="admin-grid">
+                <!-- Yangi o'quvchi yaratish -->
+                <div class="admin-form-box">
+                    <h3>➕ Yangi o‘quvchi qo‘shish</h3>
+                    <form id="create-student-form">
+                        <div class="input-group">
+                            <label>O‘quvchi Ism-Familiyasi</label>
+                            <input type="text" id="new-student-name" placeholder="Masalan: Jasur Karimov" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Login yaratish</label>
+                            <input type="text" id="new-student-login" placeholder="Masalan: jasur2026" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Parol yaratish</label>
+                            <input type="text" id="new-student-pass" placeholder="Masalan: 12345" required>
+                        </div>
+                        <p id="admin-msg" class="success-msg"></p>
+                        <button type="submit" class="btn btn-primary w-100">O‘quvchini yaratish</button>
+                    </form>
+                </div>
+
+                <!-- O'quvchilar ro'yxati -->
+                <div class="admin-list-box">
+                    <h3>👥 Barcha o‘quvchilar ro‘yxati</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Ism</th>
+                                    <th>Login</th>
+                                    <th>Parol</th>
+                                    <th>Ball</th>
+                                    <th>Amal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-students-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
